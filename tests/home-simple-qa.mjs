@@ -11,7 +11,7 @@ assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidt
 await p.screenshot({path:`${out}/${mobile?'phone':'desktop'}-links.png`});
 row.unwantedRequests=requests.filter(u=>/night-walk\.(js|mjs)|maplibre|miso-anatomy|miso-anatomy-layers|\/video\/|tsubasa-top-poster|location\/city/.test(u));assert.deepEqual(row.unwantedRequests,[]);
 await p.getByRole('link',{name:/重なりが、究極になる/}).click();await p.waitForURL('**/anatomy/');assert.equal(await p.locator('#miso-anatomy').count(),1);
-await p.getByRole('button',{name:'一杯をほどく'}).click();await p.waitForFunction(()=>document.querySelector('#anatomy-screen').dataset.scene!=='0');await p.locator('.food-piece img').first().evaluate(img=>img.decode());await p.waitForTimeout(1700);row.anatomyOpened=true;
+assert.equal(await p.locator('#story-start').count(),0,'duplicate flat-photo introduction is omitted');await p.waitForFunction(()=>document.querySelector('#anatomy-screen').dataset.scene==='1');await p.locator('.food-piece img').first().evaluate(img=>img.decode());await p.waitForTimeout(1700);row.anatomyOpened=true;
 await p.screenshot({path:`${out}/${mobile?'phone':'desktop'}-anatomy.png`});await p.getByRole('link',{name:'← 公式サイトに戻る'}).click();await p.waitForURL('**/#experiences');
 await p.getByRole('link',{name:/すすきの3D/}).click();await p.waitForURL('**/location/');assert.equal(await p.locator('canvas').count()>0,true);row.locationOpened=true;
 assert.deepEqual(errors,[]);row.passed=true;}catch(e){row.error=e.stack;process.exitCode=1;}finally{await b.close();await fs.writeFile(`${out}/report.json`,JSON.stringify(rows,null,2));console.log(JSON.stringify(row));}}
