@@ -142,12 +142,22 @@ for (const viewport of [
       }
     assert.ok(colors.size > 20, mode + " must render real geometry");
     if (mode === "line" || mode === "tone") {
-      let chromatic = 0,
+      const guide = await page.evaluate(() => JSON.parse(document.documentElement.dataset.cameraState));
+      const labelWidth = Math.min(320, png.width * 0.65), labelHeight = labelWidth / 3.2;
+      const labelX = (guide.label[0] + 1) * png.width / 2;
+      const labelY = (1 - guide.label[1]) * png.height / 2;
+      let chromatic = 0, calloutRed = 0,
         sampled = 0;
       for (let y = 90; y < png.height - 130; y += 5)
         for (let x = 30; x < png.width - 70; x += 5) {
           const i = (y * png.width + x) * 4,
             rgb = [...png.data.subarray(i, i + 3)];
+          // The intentionally red wayfinding callout is an overlay, not city geometry.
+          // Preserve the strict monochrome check everywhere outside its projected bounds.
+          if (guide.labelVisible && Math.abs(x-labelX) < labelWidth/2+3 && Math.abs(y-labelY) < labelHeight/2+3) {
+            if (rgb[0]-rgb[1]>40 && rgb[0]-rgb[2]>40) calloutRed++;
+            continue;
+          }
           sampled++;
           if (Math.max(...rgb) - Math.min(...rgb) > 25) chromatic++;
         }
@@ -155,6 +165,7 @@ for (const viewport of [
         chromatic / sampled < 0.02,
         "artwork mask must not bypass monochrome for ordinary geometry",
       );
+      if (guide.labelVisible) assert.ok(calloutRed > 20, "red entrance directions survive monochrome rendering");
       if (viewport.width === 1440) {
         // Keep the sky regression on its original north camera, independently
         // of changes to the initial street framing.
