@@ -3,6 +3,19 @@ import { PNG } from "pngjs";
 import fs from "node:fs/promises";
 import assert from "node:assert/strict";
 import { verifyProgressiveLoading } from "./location-loading-qa.mjs";
+// Project only the intentional guide overlay, retaining strict city colour masks.
+function wayfindingMask(guide, width, height) {
+  const w = Math.min(320, width * 0.65), h = w / 3.2;
+  const cx = (guide.label[0] + 1) * width / 2, cy = (1-guide.label[1]) * height / 2;
+  const ax = cx, ay = cy+h/2, bx = (guide.guideScreen[0]+1)*width/2, by = (1-guide.guideScreen[1])*height/2;
+  return (x,y) => {
+    if (!guide.labelVisible) return false;
+    if (Math.abs(x-cx)<w/2+3 && Math.abs(y-cy)<h/2+3) return true;
+    const dx=bx-ax, dy=by-ay, length=dx*dx+dy*dy;
+    const t=length ? Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/length)) : 0;
+    return Math.hypot(x-ax-t*dx,y-ay-t*dy)<3;
+  };
+}
 const browser = await chromium.launch({
   executablePath: process.env.LOCATION_QA_EXECUTABLE || undefined,
   args:
@@ -355,6 +368,8 @@ for (const viewport of [
       style: ".stage > :not(#city) { visibility: hidden !important; }",
     });
     const accent = PNG.sync.read(rawCanvas);
+    const guide = await page.evaluate(() => JSON.parse(document.documentElement.dataset.cameraState));
+    const isGuideOverlay = wayfindingMask(guide, accent.width, accent.height);
     let green = 0,
       red = 0;
     const bounds = [accent.width, accent.height, 0, 0];
@@ -364,6 +379,7 @@ for (const viewport of [
           [r, g, b] = accent.data.subarray(i, i + 3);
         const isGreen = g - r > 25 && g - b > 20,
           isRed = r - g > 35 && r - b > 30;
+        if (isRed && isGuideOverlay(x,y)) continue;
         green += isGreen ? 1 : 0;
         red += isRed ? 1 : 0;
         if (isGreen || isRed) {
