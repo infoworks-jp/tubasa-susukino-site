@@ -395,7 +395,8 @@ function describeMode() {
     (inAlley() ? " · " + alleyStops[activeView].title : activeView === "entrance"
       ? " · 横丁入口（つばさは通路の奥）"
       : " · すすきの / つばさ周辺") +
-    (detailState === "loading" ? " · 周辺の街並みを読み込み中（操作できます）"
+    (detailState === "optional" ? " · 軽量表示（操作できます）"
+      : detailState === "loading" ? " · 周辺の街並みを読み込み中（操作できます）"
       : detailState === "error" ? " · 周辺の読み込みに失敗しました" : "");
 }
 function applyMode(next) {
