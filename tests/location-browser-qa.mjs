@@ -594,6 +594,7 @@ await page.locator("#failure").waitFor({ state: "visible" });
 assert.equal(await page.locator("#png").isEnabled(), false);
 await page.unroute("**/location-data.geojson");
 await page.locator("#retry").click();
+await page.locator("#load-details").click();
 await page.waitForFunction(
   () => document.documentElement.dataset.cityReady === "true",
 );
@@ -601,6 +602,7 @@ await page.route("**/assets/plateau/data44.webp", (route) =>
   route.fulfill({ status: 503, body: "unavailable" }),
 );
 await page.reload();
+await page.locator("#load-details").click();
 await page.locator("#detail-retry").waitFor({ state: "visible" });
 assert.equal(await page.locator("#failure").isVisible(), false);
 assert.equal(await page.locator("#png").isEnabled(), false);
@@ -612,6 +614,7 @@ assert.equal(
 );
 await page.unroute("**/assets/plateau/data44.webp");
 await page.locator("#detail-retry button").click();
+await page.locator("#load-details").click();
 await page.waitForFunction(
   () => document.documentElement.dataset.cityReady === "true",
 );
