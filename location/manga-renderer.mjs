@@ -183,7 +183,7 @@ export class MangaRenderer {
     hidden.forEach(([o, v]) => (o.visible = v));
     this.overlay.clear();
     for (const [object, visible] of hidden) {
-      if (object.isSprite && visible) {
+      if ((object.isSprite || object.name === "Tsubasa guide arrow") && visible) {
         this.overlay.add(object.clone());
         object.visible = false;
       }

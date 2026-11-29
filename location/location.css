@@ -12,3 +12,5 @@
 
 .alley-stepper{position:absolute;left:16px;right:16px;bottom:76px;margin:0;padding:10px 12px;background:#101015ed;border:1px solid #ffffff30;border-left:3px solid var(--red);z-index:2}.alley-stepper p{color:var(--paper);margin:0}.alley-stepper button{font-size:11px;padding:9px 12px}html[data-alley-view^="alley"] .scene-note{display:none}@media(max-width:640px){.alley-stepper{left:6px;right:6px;bottom:80px;padding:8px;gap:6px}.alley-stepper p{font-size:11px}.alley-stepper button{font-size:10px;padding:8px 5px}}
 .alley-stepper{right:auto;width:min(520px,calc(100% - 32px));flex-wrap:wrap;gap:8px}.alley-stepper p{flex-basis:100%;order:-1}.alley-stepper button{flex:1}@media(max-width:640px){.alley-stepper{width:calc(100% - 12px)}}
+
+.detail-option{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0;font-size:12px;color:#d6d0c6}.detail-option button{min-height:48px;padding:12px 18px;border:1px solid #9b4545;background:#822c30;color:#fff;border-radius:4px;cursor:pointer}.detail-option button:disabled{opacity:.65;cursor:default}

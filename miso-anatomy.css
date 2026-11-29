@@ -16,3 +16,4 @@ button.food-piece{padding:0;border:0;background:none;color:inherit;cursor:zoom-i
 #anatomy-screen .food-stage{pointer-events:none}#anatomy-screen .food-piece{pointer-events:auto}#anatomy-screen .food-piece:disabled{pointer-events:none}
 
 #anatomy-screen[data-scene="5"] .food-piece{opacity:0;pointer-events:none}#anatomy-screen[data-scene="5"] .ingredient-controls{visibility:hidden;pointer-events:none}
+

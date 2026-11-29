@@ -42,6 +42,7 @@ export async function verifyProgressiveLoading(browser, base, directory) {
       await page.locator('[data-mode="night"]').click();
       await page.locator("#city").press("ArrowLeft");
       const camera = await page.evaluate(() => JSON.parse(document.documentElement.dataset.cameraState));
+      await page.locator("#load-details").click();
       release();
       await page.waitForFunction(() => document.documentElement.dataset.cityReady === "true", {}, { timeout: 90000 });
       assert.equal(await page.locator("#png").isEnabled(), true);
@@ -60,6 +61,7 @@ export async function verifyProgressiveLoading(browser, base, directory) {
   try {
     await page.route("**/assets/plateau/data30.webp", (route) => route.abort("failed"));
     await page.goto(base + "/location/", { waitUntil: "domcontentloaded" });
+    await page.locator("#load-details").click();
     await page.waitForFunction(() => document.documentElement.dataset.cityReady === "partial", {}, { timeout: 90000 });
     assert.equal(await page.locator("#failure").isVisible(), false);
     assert.equal(await page.locator("#detail-retry").isVisible(), true);
@@ -69,6 +71,7 @@ export async function verifyProgressiveLoading(browser, base, directory) {
     await page.screenshot({ path: `${directory}/surroundings-error.png`, fullPage: true });
     await page.unroute("**/assets/plateau/data30.webp");
     await page.locator("#detail-retry button").click();
+    await page.locator("#load-details").click();
     await page.waitForFunction(() => document.documentElement.dataset.cityReady === "true", {}, { timeout: 90000 });
     assert.equal(await page.locator("#detail-retry").isVisible(), false);
     assert.equal(await page.locator("#glb").isEnabled(), true);

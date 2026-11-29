@@ -150,15 +150,22 @@ function save(blob, name) {
 function makeLabel(text, subtitle = "新ラーメン横丁の一番奥 · B1F") {
   const c = document.createElement("canvas");
   c.width = 640;
-  c.height = 160;
+  c.height = 200;
   const ctx = c.getContext("2d");
   ctx.fillStyle = "#9b2628";
   ctx.fillRect(0, 0, 640, 160);
+  ctx.beginPath();
+  ctx.moveTo(282, 160);
+  ctx.lineTo(358, 160);
+  ctx.lineTo(320, 200);
+  ctx.closePath();
+  ctx.fill();
   ctx.fillStyle = "#fff5e8";
   ctx.textAlign = "center";
   ctx.font = "bold 48px sans-serif";
-  ctx.fillText(text, 320, 70);
-  ctx.font = "26px sans-serif";
+  ctx.font = "bold 42px sans-serif";
+  ctx.fillText(text, 320, 65);
+  ctx.font = "bold 29px sans-serif";
   ctx.fillText(subtitle, 320, 119);
   const texture = new THREE.CanvasTexture(c);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -170,7 +177,7 @@ function makeLabel(text, subtitle = "新ラーメン横丁の一番奥 · B1F") 
     toneMapped: false,
   });
   const sprite = new THREE.Sprite(m);
-  sprite.scale.set(70, 17.5, 1);
+  sprite.scale.set(70, 21.875, 1);
   sprite.position.set(0, 85, 0);
   sprite.renderOrder = 99;
   return sprite;
@@ -253,9 +260,9 @@ function render() {
     const rect = canvas.getBoundingClientRect(),
       anchor = guidePoint.clone(),
       screen = anchor.clone().project(camera);
-    if (screen.z < 1 && ["overview", "shop"].includes(activeView)) {
-      const w = Math.min(200, rect.width * 0.55),
-        h = w / 4;
+    if (screen.z < 1 && !inAlley()) {
+      const w = Math.min(320, rect.width * 0.65),
+        h = w / 3.2;
       screen.y += 140 / rect.height;
       screen.x = THREE.MathUtils.clamp(
         screen.x,
@@ -736,7 +743,7 @@ async function start() {
     });
     drawLocator(data);
     renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.autoUpdate = false;
     renderer.shadowMap.needsUpdate = true;
@@ -786,7 +793,7 @@ async function start() {
     sun.name = "sun";
     sun.position.set(-150, 300, 150);
     sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.mapSize.set(1024, 1024);
     sun.shadow.camera.left = -250;
     sun.shadow.camera.right = 250;
     sun.shadow.camera.top = 250;
@@ -956,11 +963,11 @@ async function start() {
     document.documentElement.dataset.artworkFacades =
       "yokocho,nikka,asahi,north-block,toyoko,no2-green,koban,no3-green";
     guideMarker = new THREE.Mesh(
-      new THREE.ConeGeometry(0.22, 0.6, 12),
+      new THREE.ConeGeometry(0.65, 1.8, 8),
       new THREE.MeshBasicMaterial({ color: 0xce3035 }),
     );
     guideMarker.rotation.z = Math.PI;
-    guideMarker.position.copy(guidePoint).add(new THREE.Vector3(0, 0.5, 0));
+    guideMarker.position.copy(guidePoint).add(new THREE.Vector3(0, 1.2, 0));
     guideMarker.name = "Tsubasa wayfinding / Shin Ramen Yokocho entrance sign";
     guideMarker.userData = {
       coordinates: landmarks.entrance.coordinates,
@@ -969,8 +976,8 @@ async function start() {
     };
     city.add(guideMarker);
     shopLabel = makeLabel(
-      "つばさへの入口",
-      "緑の看板から、通路の一番奥へ · B1F",
+      "つばさは横丁いちばん奥",
+      "↓ この看板から半地下へ · B1F",
     );
     scene.add(shopLabel);
     guideLeader = new THREE.Line(
@@ -982,6 +989,7 @@ async function start() {
         toneMapped: false,
       }),
     );
+    guideLeader.name = "Tsubasa guide arrow";
     guideLeader.renderOrder = 98;
     scene.add(guideLeader);
     const resize = () => {
@@ -1184,6 +1192,15 @@ async function start() {
     if (renderer.getContext().isContextLost()) return;
     document.documentElement.dataset.cityInteractive = "true";
     performance.mark("city-interactive");
+    detailState = "optional";
+    describeMode();
+    const detailButton = document.querySelector("#load-details");
+    detailButton.disabled = false;
+    await new Promise(resolve => detailButton.addEventListener("click", resolve, { once: true }));
+    detailButton.disabled = true;
+    detailButton.textContent = "周辺の詳しい街並みを読み込み中…";
+    detailState = "loading";
+    describeMode();
     try {
       const north = new THREE.Group();
       const [completeImport, , northMaterials] = await Promise.all([
@@ -1217,6 +1234,7 @@ async function start() {
       });
       document.documentElement.dataset.geometryVertices = String(totalVertices);
       detailState = "ready";
+      detailButton.textContent = "詳しい街並みを表示中";
       renderer.shadowMap.needsUpdate = true;
       applyMode(mode); // Keep the user's current camera and chosen drawing mode.
       document.querySelector("#png").disabled = false;
@@ -1227,6 +1245,7 @@ async function start() {
       if (renderer.getContext().isContextLost()) return;
       console.warn("[Tsubasa Location surroundings]", error);
       detailState = "error";
+      detailButton.textContent = "周辺の読み込みに失敗しました";
       describeMode();
       document.documentElement.dataset.cityReady = "partial";
       document.querySelector("#detail-retry").hidden = false;

@@ -42,6 +42,7 @@ for (const viewport of [
   };
   page.on("console", consoleListener);
   await page.goto(base + "/location/", { waitUntil: "networkidle" });
+  await page.locator("#load-details").click();
   await page.waitForFunction(
     () => document.documentElement.dataset.cityReady === "true",
     {},
@@ -267,8 +268,8 @@ for (const viewport of [
     } else
       assert.equal(
         state.labelVisible,
-        false,
-        "street detail is not obscured by a clamped shop label",
+        state.guideScreen[2] < 1,
+        "entrance directions remain visible when the sign is ahead of the camera",
       );
     await page
       .locator(".stage")

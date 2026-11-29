@@ -10,7 +10,7 @@ const reports=[];
 try {for(const width of [1440,390]) {
   const page=await browser.newPage({viewport:{width,height:900},locale:'ja-JP'});page.setDefaultTimeout(90000);
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
-  await page.goto(base+'/location/');await page.waitForFunction(()=>document.documentElement.dataset.cityReady==='true',{}, {timeout:180000});
+  await page.goto(base+'/location/');await page.locator('#load-details').click();await page.waitForFunction(()=>document.documentElement.dataset.cityReady==='true',{}, {timeout:180000});
   assert.equal(await page.locator('[data-view="entrance"]').count(),1,'unique outdoor preset remains compatible with existing navigation');
   const route=page.locator('[data-view="route"]');await route.click();
   const streetBefore=await page.locator('#city').screenshot({path:`${output}/${width}-street-before.png`});
