@@ -22,7 +22,7 @@ export const locales = {
     faqs: [
       ['味噌以外のラーメンはありますか？', '醤油・塩もあります。バターコーン、チャーシュー、ねぎ、キムチなどの種類と価格は上のメニュー一覧で確認できます。'],
       ['小さめのラーメンやご飯ものはありますか？', 'お子様ハーフは味噌・醤油・塩をご用意しています。いくら丼とハーフラーメンの「つばさラーメン」、チャーハン、ライスもあります。'],
-      ['何時まで営業していますか？', '通常は11:00から翌03:00まで、毎週月曜日が定休日です。臨時の営業変更は公式サイトのお知らせをご確認ください。'],
+      ['何時まで営業していますか？', '火曜から日曜は11:00から翌朝3:00まで営業します。日曜の営業は月曜の午前3時までです。月曜の昼から火曜の午前3時にかけては定休日です。臨時の営業変更は公式サイトのお知らせをご確認ください。'],
       ['外国語でメニューを読めますか？', 'このページの言語リンクから、英語・中国語（簡体字）・韓国語で料理名と価格を確認できます。'],
       ['アレルギーや食材の相談はできますか？', 'アレルギーや食事制限がある方は、注文前に必ず店舗へご相談ください。このメニューだけで対応可否を判断しないでください。'],
     ],
@@ -49,7 +49,7 @@ export const locales = {
     faqs: [
       ['Do you serve ramen other than miso?', 'Yes. Soy sauce and salt ramen are also available, including butter corn, chashu, green onion and kimchi options. See the menu above for prices.'],
       ['Are there smaller ramen portions or rice dishes?', 'The menu includes kids’ half-size miso, soy sauce and salt ramen, fried rice and plain rice. The Tsubasa set combines an ikura rice bowl with a half-size ramen.'],
-      ['How late are you open?', 'Regular hours are 11:00am to 3:00am the following day, with Monday as the weekly closing day. Check official notices for holiday changes.'],
+      ['How late are you open?', 'From Tuesday through Sunday, we open at 11am and close at 3am the next morning. Sunday service ends at 3am on Monday. We are closed Monday daytime and Monday night. Check the official website for holiday hours.'],
       ['Which menu languages are available?', 'The language links provide Japanese, English, Simplified Chinese and Korean menus with prices.'],
       ['What if I have an allergy or dietary restriction?', 'Please speak to the restaurant before ordering. Do not assume that a dish meets your dietary needs based only on its menu name.'],
     ],
@@ -76,7 +76,7 @@ export const locales = {
     faqs: [
       ['除了味噌，还有其他口味吗？', '还有酱油和盐味拉面，包括黄油玉米、叉烧、葱花及泡菜等选择。价格请查看上方菜单。'],
       ['有小份拉面或米饭类菜品吗？', '有味噌、酱油、盐味的儿童半份拉面，也有炒饭和米饭。TSUBASA套餐包含鲑鱼籽盖饭与半份拉面。'],
-      ['营业到几点？', '通常从11:00营业至次日03:00，每周一休息。节假日调整请查看官网通知。'],
+      ['营业到几点？', '周二至周日11:00营业至次日凌晨3:00。周日营业至周一凌晨3:00。周一白天及周一夜间休息。节假日调整请查看官网通知。'],
       ['菜单有哪些语言？', '可通过语言链接查看日语、英语、简体中文和韩语菜单及价格。'],
       ['有食物过敏或饮食限制怎么办？', '请务必在点餐前向店员咨询。不要仅凭菜名判断菜品是否符合您的饮食要求。'],
     ],
@@ -103,7 +103,7 @@ export const locales = {
     faqs: [
       ['미소 외에 다른 라멘도 있나요?', '쇼유와 시오 라멘도 있습니다. 버터 콘, 차슈, 파, 김치 등의 종류와 가격은 위 메뉴에서 확인해 주세요.'],
       ['작은 라멘이나 밥류도 있나요?', '어린이 하프 라멘은 미소·쇼유·시오가 있습니다. 볶음밥과 공깃밥도 있으며, 츠바사 세트는 이쿠라 덮밥과 하프 라멘으로 구성됩니다.'],
-      ['몇 시까지 영업하나요?', '평소 오전 11시부터 다음 날 새벽 3시까지 영업하며 월요일은 휴무입니다. 연휴 변경 사항은 공식 안내를 확인해 주세요.'],
+      ['몇 시까지 영업하나요?', '화요일부터 일요일까지 오전 11시에 열고 다음 날 새벽 3시에 닫습니다. 일요일 영업은 월요일 새벽 3시까지입니다. 월요일 낮과 밤은 휴무입니다. 연휴 영업시간은 공식 안내를 확인해 주세요.'],
       ['메뉴는 어떤 언어로 볼 수 있나요?', '언어 링크에서 일본어·영어·중국어 간체·한국어 메뉴와 가격을 볼 수 있습니다.'],
       ['알레르기나 식이 제한이 있으면 어떻게 하나요?', '주문 전에 반드시 매장에 문의해 주세요. 메뉴 이름만으로 식이 제한에 맞는 음식인지 판단하지 마세요.'],
     ],
@@ -117,9 +117,9 @@ export const editorial = [
     h1: 'すすきので味わう、\nつばさの一杯。', sub: '味噌・バターコーン・いくら丼セット', image: 'ultimate-miso.webp',
     intro: '三日間煮込んだスープと特注麺。札幌・新ラーメン横丁で、四半世紀守ってきた味を。',
   },
-  { path: 'access/', title: '営業時間・アクセス｜すすきの交差点から徒歩約1分｜味一番つばさ',
+  { path: 'access/', title: 'すすきの駅からの行き方・営業時間（翌朝3時まで）｜味一番つばさ',
     description: '味一番つばさは札幌すすきの・新ラーメン横丁内。すすきの交差点から徒歩約1分、11:00〜翌3:00営業、月曜定休。住所・電話・徒歩ルートと深夜の来店案内を掲載。',
-    h1: '昼の一杯も、\n深夜の〆も。', sub: '営業時間・アクセス', image: 'store-interior.webp',
+    h1: 'すすきの駅からの行き方と、\n営業時間', sub: '営業時間・アクセス', image: 'store-interior.webp',
     intro: 'すすきの交差点から徒歩約1分。新ラーメン横丁のカウンターで、お待ちしています。',
   },
 ];
