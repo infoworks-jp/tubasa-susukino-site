@@ -10,6 +10,20 @@ const browser = await (engine === "webkit" ? webkit : chromium).launch({
   headless: true,
   ...(engine === "chromium" && process.env.STEAM_QA_CHROME === "1" ? { channel: "chrome" } : {}),
 });
+// Exercise the seasonal component with historical markup without republishing it.
+const noticeFixture = `<aside id="holiday-notice" class="holiday-notice" aria-labelledby="holiday-notice-title" data-expires="2026-09-25T00:00:00+09:00" hidden><h2 id="holiday-notice-title">シルバーウィーク 営業日のお知らせ</h2><div class="holiday-notice-days"><p><time datetime="2026-09-21">9月21日（月）</time><strong>営業します</strong></p><p><time datetime="2026-09-24">9月24日（木）</time><strong>振替休業</strong></p></div></aside>`;
+async function mountNoticeFixture(page) {
+  await page.route(base, async route => {
+    const response = await route.fetch();
+    const html = await response.text();
+    await route.fulfill({
+      response,
+      body: html.replace("</head>", '<link rel="stylesheet" href="/holiday-notice.css"></head>')
+        .replace(/(<section\b[^>]*\bid="top"[^>]*>)/, "$1" + noticeFixture)
+        .replace("</body>", '<script src="/holiday-notice.js"></script></body>'),
+    });
+  });
+}
 const report = { base, engine, cases: [], errors: [] };
 await fs.mkdir(output, { recursive: true });
 try {
@@ -19,6 +33,7 @@ try {
       isMobile: width < 701, hasTouch: width < 701,
     });
     const page = await context.newPage();
+    await mountNoticeFixture(page);
     page.on("pageerror", e => report.errors.push(e.message));
     await page.clock.setFixedTime(new Date("2026-09-09T12:00:00+09:00"));
     await page.goto(base, { waitUntil: "load" });
@@ -57,6 +72,7 @@ try {
   for (const timezoneId of ["Asia/Tokyo", "America/Los_Angeles"]) {
     const context = await browser.newContext({ viewport:{width:390,height:844}, timezoneId, reducedMotion:"reduce" });
     const page = await context.newPage();
+    await mountNoticeFixture(page);
     await page.clock.install({ time:new Date("2026-09-24T23:59:59.900+09:00") });
     await page.clock.pauseAt(new Date("2026-09-24T23:59:59.900+09:00"));
     await page.goto(base, { waitUntil:"load" });
@@ -73,6 +89,7 @@ try {
   }
   const context = await browser.newContext({ reducedMotion:"reduce" });
   const page = await context.newPage();
+  await mountNoticeFixture(page);
   await page.clock.setFixedTime(new Date("2026-09-24T00:00:00+09:00"));
   await page.goto(base, { waitUntil:"load" });
   assert.equal(await page.locator("#holiday-notice").isVisible(), true, "Keep notice throughout the closed day");
