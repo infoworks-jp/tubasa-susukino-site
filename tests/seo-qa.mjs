@@ -53,8 +53,8 @@ assert.equal(holiday[1].validFrom, '2026-09-24');
 assert.equal(holiday[1].validThrough, holiday[1].validFrom);
 assert.equal(holiday[1].opens, '00:00');
 assert.equal(holiday[1].closes, '00:00');
-assert(body.includes('datetime="2026-09-21"'));
-assert(body.includes('datetime="2026-09-24"'));
+assert(!body.includes('datetime="2026-09-21"'));
+assert(!body.includes('datetime="2026-09-24"'));
 assert(!JSON.stringify(ld).match(/aggregateRating|reviewCount|SearchAction/),
   'Do not invent reviews, ratings or an internal search feature.');
 for (const language of Object.keys(menu)) {

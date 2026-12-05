@@ -23,7 +23,7 @@ export function buildPages(config, menu, restaurant) {
     const graph=[restaurant,{
       '@type':'WebPage','@id':url+'#webpage',url,name:title,description:desc,inLanguage:l.lang,
       isPartOf:{'@id':config.url+'#website'},about:{'@id':restaurantId},
-      breadcrumb:{'@id':url+'#breadcrumb'},dateModified:config.lastModified,
+      breadcrumb:{'@id':url+'#breadcrumb'},dateModified:p.lastModified ?? config.lastModified,
       ...(translated?{mainEntity:{'@id':url+'#menu'}}:{}),
     },{'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[
       {'@type':'ListItem',position:1,name:l.home,item:config.url},
@@ -42,7 +42,7 @@ ${translated?alternate:''}
 <link rel="stylesheet" href="/guide.css?v=20260920-1"><link rel="stylesheet" href="/visit-guide.css?v=20261007-ai1"><script defer src="/holiday-notice.js?v=20260909-1"></script>
 <script type="application/ld+json">${json({'@context':'https://schema.org','@graph':graph})}</script><script defer src="/site-analytics.js?v=20261025-1" data-ga-id="G-TGTCZFTN96" data-ga-hosts="www.tubasa-susukino.com,tubasa-susukino.com"></script></head>
 <body class="tsubasa-guide"><a class="guide-skip" href="#content">${e(l.skip)}</a>
-<header class="guide-header"><a class="guide-brand" href="/"><span lang="ja">味一番つばさ</span><small>AJIICHIBAN TSUBASA</small></a><nav aria-label="${e(l.menu)}"><a href="/${l.path}#full-menu">${e(l.menu)}</a><a href="${l.lang==='ja'?'/access/':'#visit'}">${e(l.access)}</a></nav></header>
+<header class="guide-header"><a class="guide-brand" href="/"><span lang="ja">味一番つばさ</span><small>AJIICHIBAN TSUBASA</small></a><nav aria-label="${e(l.menu)}"><a href="${translated ? '/' + l.path + '#full-menu' : '/menu/'}">${e(l.menu)}</a><a href="${l.lang==='ja'?'/access/':'#visit'}">${e(l.access)}</a></nav></header>
 <main id="content"><section class="guide-hero">${photo(file,file==='store-interior.webp'?'味一番つばさのカウンター':l.dishTitles[0],true)}<div class="guide-hero-copy"><p class="eyebrow">${e(p.sub)}</p><h1>${e(p.h1).replace('\n','<br>')}</h1><p>${e(p.intro)}</p><a class="guide-button" href="${translated?'#full-menu':p.path==='access/'?'#visit':'#signatures'}">${translated?e(l.viewMenu):p.path==='access/'?'営業時間・地図を見る':'三つの定番を見る'} ↓</a></div></section>
 <div class="guide-breadcrumb" aria-label="Breadcrumb"><a href="/">${e(l.home)}</a><span aria-hidden="true"> / </span><span>${e(p.sub)}</span></div>
 ${langLinks(p.path)}${body}
@@ -60,7 +60,7 @@ ${langLinks(p.path)}${body}
   const ramen=editorial[0];
   outputs.set(ramen.path+'index.html',make(ramen,l,signatures(l,'ja',true)+`<section class="guide-section guide-prose"><h2>初めての一杯を選ぶなら。</h2><p>つばさの味噌を味わうなら「究極の味噌ラーメン」。バターとコーンを添えたいなら「バターコーンラーメン」。いくら丼も楽しみたいなら、ハーフラーメンと組み合わせた「つばさラーメン」があります。</p><p>味噌だけではなく、醤油・塩もご用意しています。チャーシュー麺、ねぎたっぷり、ピリ辛ねぎ、キムチなど、その日の気分で選べる一杯をメニューにまとめました。</p><a class="guide-button" href="/menu/">全メニューと値段を見る →</a><h2>昼はランチに。夜は〆のラーメンに。</h2><p>通常の営業時間は11:00〜翌3:00。昼にすすきのを訪れたときも、夜の食事のあとにもう一杯食べたくなったときも。毎週月曜日は定休日です。</p><p>お店は「新ラーメン横丁」の中にあります。すすきの交差点から徒歩約1分。行き方と営業日の案内もあわせてご覧ください。</p><a class="guide-text-link" href="/access/">営業時間・アクセスを確認する →</a></section>`+visit(l)));
   const access=editorial[1];
-  outputs.set(access.path+'index.html',make(access,l,visit(l)+`<section class="guide-section guide-prose"><h2>すすきの駅周辺からの行き方</h2><ol class="guide-steps"><li><h3>すすきの交差点へ</h3><p>まずはすすきの交差点を目印に。現在地からの詳しい道順は、Google マップの徒歩ルートで確認できます。</p></li><li><h3>新ラーメン横丁を探す</h3><p>住所は南4条西3丁目1-1、第3グリーンビル。「新ラーメン横丁」の看板を目印にお進みください。</p></li><li><h3>横丁の中の「味一番つばさ」へ</h3><p>交差点から徒歩約1分。店内のカウンターで、味噌ラーメンやバターコーンラーメンをお楽しみください。</p></li></ol><h2>「新ラーメン横丁」のお店です。</h2><p>つばさの所在地は、新ラーメン横丁です。名前の似た横丁やお店と取り違えないよう、地図では「味一番つばさ」と住所をあわせてご確認ください。</p><h2>深夜にラーメンを食べたい方へ</h2><p>${e(l.faqs[2][1])} 営業状況が気になるときは、<a href="tel:+81115215963">011-521-5963</a>へお問い合わせください。</p><h2>出発前にメニューを決めておく</h2><p>究極の味噌ラーメン ${e(menu.ja[0][1])}、バターコーン味噌 ${e(menu.ja[1][1])}、いくら丼とハーフラーメンのつばさラーメン ${e(menu.ja[25][1])}。メニュー・価格は日本語、英語、中国語、韓国語で読めます。</p><a class="guide-button" href="/menu/">メニュー・値段を見る →</a></section>`));
+  outputs.set(access.path+'index.html',make(access,l,visit(l)+`<section class="guide-section guide-prose"><h2>すすきの駅周辺からの行き方</h2><ol class="guide-steps"><li><h3>地下鉄すすきの駅の3番出口へ</h3><p>地上に出たら、すすきの交差点そばの第3グリーンビル（南4条西3丁目1-1）を目指してください。</p></li><li><h3>新ラーメン横丁を探す</h3><p>緑の縁に赤い文字で「新ラーメン横丁」と書かれた看板が目印です。看板の下が横丁の入口です。</p></li><li><h3>横丁の中の「味一番つばさ」へ</h3><p>交差点から徒歩約1分。横丁に入って「味一番つばさ」の店名をお探しください。</p></li></ol><p><a class="guide-text-link" href="/location/">入口と横丁の中を3Dで見る →</a></p><h2>「新ラーメン横丁」のお店です。</h2><p>つばさの所在地は、新ラーメン横丁です。名前の似た横丁やお店と取り違えないよう、地図では「味一番つばさ」と住所をあわせてご確認ください。</p><h2>深夜にラーメンを食べたい方へ</h2><p>${e(l.faqs[2][1])} 営業状況が気になるときは、<a href="tel:+81115215963">011-521-5963</a>へお問い合わせください。</p><h2>出発前にメニューを決めておく</h2><p>究極の味噌ラーメン ${e(menu.ja[0][1])}、バターコーン味噌 ${e(menu.ja[1][1])}、いくら丼とハーフラーメンのつばさラーメン ${e(menu.ja[25][1])}。メニュー・価格は日本語、英語、中国語、韓国語で読めます。</p><a class="guide-button" href="/menu/">メニュー・値段を見る →</a></section>`));
   return outputs;
 }
 
