@@ -60,6 +60,7 @@ const schema = {
       name: config.title,
       description: config.description,
       inLanguage: 'ja',
+      dateModified: config.homeLastModified ?? config.lastModified,
       isPartOf: { '@id': config.url + '#website' },
       mainEntity: { '@id': restaurantId },
     },
@@ -128,7 +129,7 @@ const outputs = new Map([
   ['robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: ' + config.url + 'sitemap.xml\n'],
   ['sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
-    ['', ...pagePaths].map(p => '  <url><loc>' + escape(absolute(p)) + '</loc><lastmod>' + (searchPages.find(page => page.path === p)?.lastModified ?? config.lastModified) + '</lastmod>' +
+    ['', ...pagePaths].map(p => '  <url><loc>' + escape(absolute(p)) + '</loc><lastmod>' + (p === '' ? (config.homeLastModified ?? config.lastModified) : (searchPages.find(page => page.path === p)?.lastModified ?? config.lastModified)) + '</lastmod>' +
       '<image:image><image:loc>' + absolute('assets/' + (p === 'access/' ? 'store-interior.webp' : 'ultimate-miso.webp')) + '</image:loc></image:image></url>').join('\n') + '\n' +
     [...stories.keys()].map(filename => {
       const route = filename.replace(/index\.html$/, '');
