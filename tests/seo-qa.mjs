@@ -44,15 +44,8 @@ assert.equal(hours[0].closes, '03:00'); // The close time is the following day.
 assert.equal(hours[0].dayOfWeek.length, 6);
 assert(!hours[0].dayOfWeek.includes('Monday'));
 assert.deepEqual(hours[1], { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Monday', opens: '00:00', closes: '00:00' });
-const holiday = restaurant.specialOpeningHoursSpecification;
-assert.equal(holiday[0].validFrom, '2026-09-21');
-assert.equal(holiday[0].validThrough, holiday[0].validFrom);
-assert.equal(holiday[0].opens, '11:00');
-assert.equal(holiday[0].closes, '03:00');
-assert.equal(holiday[1].validFrom, '2026-09-24');
-assert.equal(holiday[1].validThrough, holiday[1].validFrom);
-assert.equal(holiday[1].opens, '00:00');
-assert.equal(holiday[1].closes, '00:00');
+assert(!(restaurant.specialOpeningHoursSpecification ?? []).some(hours => hours.validFrom === '2026-09-21' || hours.validFrom === '2026-09-24'),
+  'Remove expired September 2026 schedule overrides.');
 assert(!body.includes('datetime="2026-09-21"'));
 assert(!body.includes('datetime="2026-09-24"'));
 assert(!JSON.stringify(ld).match(/aggregateRating|reviewCount|SearchAction/),
@@ -110,7 +103,7 @@ for (const page of [...Object.values(locales), ...editorial]) {
   assert.equal((pageBody.match(/<h1>/g)||[]).length,1);
   assert(pageBody.includes('href="tel:+81115215963"'));
   assert(pageBody.includes('id="visit"'));
-  assert(pageBody.includes('data-expires="2026-09-25T00:00:00+09:00" hidden'));
+  assert(!pageBody.includes('data-expires="2026-09-25T00:00:00+09:00"'), 'Remove expired September notice markup: '+page.path);
   const graph=JSON.parse(pageHead.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   assert.deepEqual(graph.find(n=>n['@type']==='Restaurant'),restaurant,'Business facts must stay identical: '+page.path);
   const crumbs=graph.find(n=>n['@type']==='BreadcrumbList');

@@ -2,7 +2,7 @@
 // Prices and menu names come from app.js through build-seo.mjs.
 export const locales = {
   ja: {
-    path: 'menu/', lang: 'ja', label: '日本語', locale: 'ja_JP',
+    path: 'menu/', lang: 'ja', label: '日本語', locale: 'ja_JP', lastModified: '2026-12-07',
     title: 'メニュー・値段｜すすきのの味噌・バターコーンラーメン｜味一番つばさ',
     description: '味一番つばさの公式メニューと値段。究極の味噌1,100円、バターコーン、いくら丼とハーフラーメンのセットなど全40項目を掲載。札幌すすきの・新ラーメン横丁で11時から翌3時まで、月曜定休。',
     h1: 'つばさのメニュー。\nすすきので、一杯。', sub: 'メニュー・値段',
@@ -17,7 +17,6 @@ export const locales = {
     address: '札幌市中央区南4条西3丁目1-1 第3グリーンビル 新ラーメン横丁',
     route: 'すすきの交差点から徒歩約1分。新ラーメン横丁内の「味一番つばさ」へお越しください。',
     maps: 'Google マップで徒歩ルート', call: '電話で問い合わせる',
-    notice: 'シルバーウィーク：2026年9月21日（月）は営業、9月24日（木）は振替休業です。',
     qa: '来店前によくあるご質問',
     faqs: [
       ['味噌以外のラーメンはありますか？', '醤油・塩もあります。バターコーン、チャーシュー、ねぎ、キムチなどの種類と価格は上のメニュー一覧で確認できます。'],
@@ -44,7 +43,6 @@ export const locales = {
     address: 'Shin Ramen Yokocho, No. 3 Green Building, Minami 4-jo Nishi 3-chome 1-1, Chuo-ku, Sapporo, Hokkaido',
     route: 'From Exit 3 of Susukino subway station, head toward No. 3 Green Building by Susukino intersection. Look for the red characters 新ラーメン横丁 on the green-bordered sign above the entrance. The shop sign inside reads 味一番つばさ. It is about a one-minute walk from the intersection.',
     maps: 'Walking directions on Google Maps', call: 'Call the restaurant',
-    notice: 'Holiday hours: open Monday, September 21, 2026; closed Thursday, September 24 instead.',
     qa: 'Before you visit',
     faqs: [
       ['Do you serve ramen other than miso?', 'Yes. Soy sauce and salt ramen are also available, including butter corn, chashu, green onion and kimchi options. See the menu above for prices.'],
@@ -71,7 +69,6 @@ export const locales = {
     address: '北海道札幌市中央区南4条西3丁目1-1 第3グリーンビル 新ラーメン横丁',
     route: '从地铁薄野站（すすきの駅）3号出口上到地面，前往薄野十字路口旁的第3绿楼（第3グリーンビル）。入口上方是绿边红字的「新ラーメン横丁」招牌，进入后请认准店名「味一番つばさ」。从十字路口步行约1分钟。',
     maps: '在Google地图查看步行路线', call: '致电店铺',
-    notice: '节假日营业调整：2026年9月21日（周一）营业，改为9月24日（周四）休息。',
     qa: '来店前的常见问题',
     faqs: [
       ['除了味噌，还有其他口味吗？', '还有酱油和盐味拉面，包括黄油玉米、叉烧、葱花及泡菜等选择。价格请查看上方菜单。'],
@@ -98,7 +95,6 @@ export const locales = {
     address: '홋카이도 삿포로시 주오구 미나미 4조 니시 3초메 1-1 제3 그린빌딩 신 라멘 요코초',
     route: '지하철 스스키노역 3번 출구에서 지상으로 나와 스스키노 교차로 옆 제3 그린빌딩(第3グリーンビル)으로 오세요. 초록색 테두리에 빨간 글씨로 新ラーメン横丁라고 적힌 간판 아래가 입구입니다. 안으로 들어와 味一番つばさ 간판을 찾아주세요. 교차로에서 도보 약 1분입니다.',
     maps: 'Google 지도에서 도보 길찾기', call: '매장에 전화하기',
-    notice: '연휴 영업 안내: 2026년 9월 21일(월)은 영업하며, 대신 9월 24일(목)에 쉽니다.',
     qa: '방문 전 자주 묻는 질문',
     faqs: [
       ['미소 외에 다른 라멘도 있나요?', '쇼유와 시오 라멘도 있습니다. 버터 콘, 차슈, 파, 김치 등의 종류와 가격은 위 메뉴에서 확인해 주세요.'],
@@ -117,7 +113,7 @@ export const editorial = [
     h1: 'すすきので味わう、\nつばさの一杯。', sub: '味噌・バターコーン・いくら丼セット', image: 'ultimate-miso.webp',
     intro: '三日間煮込んだスープと特注麺。札幌・新ラーメン横丁で、四半世紀守ってきた味を。',
   },
-  { path: 'access/', lastModified: '2026-12-05', title: 'すすきの駅からの行き方・営業時間（翌朝3時まで）｜味一番つばさ',
+  { path: 'access/', lastModified: '2026-12-07', title: 'すすきの駅からの行き方・営業時間（翌朝3時まで）｜味一番つばさ',
     description: '味一番つばさは札幌すすきの・新ラーメン横丁内。すすきの交差点から徒歩約1分、11:00〜翌3:00営業、月曜定休。地下鉄すすきの駅3番出口からの道順、入口の目印、地図を掲載。',
     h1: 'すすきの駅からの行き方と、\n営業時間', sub: '営業時間・アクセス', image: 'store-interior.webp',
     intro: 'すすきの交差点から徒歩約1分。新ラーメン横丁のカウンターで、お待ちしています。',
