@@ -22,6 +22,9 @@ const app = await read('app.js');
 const source = app.match(/const MENU=(\{[\s\S]*?\});/);
 if (!source) throw new Error('Menu master not found; review app.js before generating.');
 const menu = vm.runInNewContext('(' + source[1] + ')', Object.create(null), { timeout: 1000 });
+const categorySource = app.match(/const MENU_CATEGORIES=(\{[\s\S]*?\});/);
+if (!categorySource) throw new Error('Menu categories not found; review app.js before generating.');
+const categories = vm.runInNewContext('(' + categorySource[1] + ')', Object.create(null), { timeout: 1000 });
 const languages = { ja: 'ja', en: 'en', zh: 'zh-Hans', ko: 'ko' };
 if (Object.keys(menu).join(',') !== Object.keys(languages).join(',')) {
   throw new Error('Menu languages changed; update the static menu generator.');
@@ -99,14 +102,26 @@ if (html.includes('<!-- SEO:START')) {
 }
 for (const [lang, htmlLang] of Object.entries(languages)) {
   if (!Array.isArray(menu[lang]) || !menu[lang].length) throw new Error('Empty menu: ' + lang);
-  const rows = menu[lang].map(([name, price], index) =>
-    '<div class="menu-row' + (index >= 18 && index <= 20 ? ' menu-row-set' : '') +
-    '"><b>' + escape(name) + '</b><span>' + escape(price) + '</span></div>').join('\n');
+  const titles = categories.labels[lang];
+  const ranges = categories.ranges;
+  if (!Array.isArray(titles) || titles.length !== ranges.length ||
+      ranges[0][0] !== 0 || ranges.at(-1)[1] !== menu[lang].length ||
+      ranges.some(([start, end], i) => start >= end || (i && start !== ranges[i - 1][1]))) {
+    throw new Error('Menu categories must cover the master in order: ' + lang);
+  }
+  const categoryId = index => 'menu-' + lang + '-category-' + index;
+  const jumps = '<nav class="menu-category-nav" aria-label="' + escape(categories.jumpLabels[lang]) + '">' +
+    titles.map((title, index) => '<a href="#' + categoryId(index) + '">' + escape(title) + '</a>').join('') + '</nav>';
+  const rows = ranges.map(([start, end], category) =>
+    '<h3 class="menu-category-title" id="' + categoryId(category) + '" tabindex="-1">' + escape(titles[category]) + '</h3>\n' +
+    menu[lang].slice(start, end).map(([name, price], offset) =>
+      '<div class="menu-row' + (start + offset >= 18 && start + offset <= 20 ? ' menu-row-set' : '') +
+      '"><b>' + escape(name) + '</b><span>' + escape(price) + '</span></div>').join('\n')).join('\n');
   const pattern = new RegExp('(<div class="menu-panel[^"]*" data-panel="' + lang +
     '")[^>]*><div class="menu-text-list"[^>]*>[\\s\\S]*?(?=<div class="menu-sheet-card">)');
   if (!pattern.test(html)) throw new Error('Missing static menu panel: ' + lang);
-  html = html.replace(pattern, '$1 lang="' + htmlLang + '" id="menu-panel-' + lang + '" role="tabpanel" aria-labelledby="menu-tab-' + lang + '" tabindex="0"' + (lang === 'ja' ? '' : ' hidden') + '><div class="menu-text-list" data-complete="40-item-master">\n' +
-    rows + '\n</div>');
+  html = html.replace(pattern, '$1 lang="' + htmlLang + '" id="menu-panel-' + lang + '" role="tabpanel" aria-labelledby="menu-tab-' + lang + '" tabindex="0"' + (lang === 'ja' ? '' : ' hidden') + '><div class="menu-text-list" data-complete="40-item-master" data-grouped="categories-v1">\n' +
+    jumps + '\n' + rows + '\n</div>');
 }
 const storiesData = JSON.parse(await read('content/stories.json'));
 const stories = buildStories(storiesData);

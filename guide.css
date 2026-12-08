@@ -8,3 +8,9 @@
 h1{font-size:clamp(34px,4.2vw,60px)}
 @media(max-width:360px){h1{font-size:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.guide-button{transition:none}.guide-button:hover{transform:none}}
+
+/* Keep menu categories and visit links easy to scan on narrow screens. */
+.guide-header nav a{font-size:16px}
+.guide-jump{padding-block:16px;border-block:1px solid var(--rule)}
+.guide-jump a{text-decoration-thickness:1px}
+.guide-menu section{scroll-margin-top:24px}

@@ -14,7 +14,52 @@ en:[['Ultimate Miso Ramen','¥1,100'],['Butter Corn Ramen - Miso','¥1,400'],['C
 zh:[['究极味噌拉面','¥1,100'],['黄油玉米拉面 - 味噌','¥1,400'],['叉烧拉面 - 味噌','¥1,450'],['葱花拉面 - 味噌','¥1,300'],['香辣葱花拉面 - 味噌','¥1,300'],['泡菜拉面 - 味噌','¥1,250'],['酱油拉面','¥980'],['黄油玉米拉面 - 酱油','¥1,300'],['叉烧拉面 - 酱油','¥1,350'],['葱花拉面 - 酱油','¥1,180'],['香辣葱花拉面 - 酱油','¥1,180'],['泡菜拉面 - 酱油','¥1,130'],['盐味拉面','¥980'],['黄油玉米拉面 - 盐味','¥1,300'],['叉烧拉面 - 盐味','¥1,350'],['葱花拉面 - 盐味','¥1,180'],['香辣葱花拉面 - 盐味','¥1,180'],['泡菜拉面 - 盐味','¥1,130'],['味噌拉面＋煎饺套餐','¥1,450'],['酱油拉面＋煎饺套餐','¥1,400'],['盐味拉面＋煎饺套餐','¥1,400'],['辣味噌拉面（期间限定）','¥1,200'],['儿童半份拉面 - 味噌','¥700'],['儿童半份拉面 - 酱油','¥650'],['儿童半份拉面 - 盐味','¥650'],['TSUBASA拉面 - 鲑鱼籽盖饭＋半份拉面','¥2,000'],['加大份','+¥200'],['叉烧加料','¥450'],['泡菜 / 裙带菜 / 鸡蛋加料','各 ¥150'],['黄油 / 玉米加料','各 ¥200'],['葱 / 辣葱加料','各 ¥200'],['大碗米饭','¥200'],['小碗米饭','¥150'],['炒饭','¥800'],['煎饺（6个）','¥500'],['外带拉面','¥700'],['生啤酒','¥600'],['瓶装啤酒','¥700'],['冷清酒','¥700'],['软饮料 / 可乐','¥300']],
 ko:[['궁극의 미소 라멘','¥1,100'],['버터 콘 라멘 - 미소','¥1,400'],['차슈 라멘 - 미소','¥1,450'],['파 듬뿍 라멘 - 미소','¥1,300'],['매콤 파 라멘 - 미소','¥1,300'],['김치 라멘 - 미소','¥1,250'],['쇼유 라멘','¥980'],['버터 콘 라멘 - 쇼유','¥1,300'],['차슈 라멘 - 쇼유','¥1,350'],['파 듬뿍 라멘 - 쇼유','¥1,180'],['매콤 파 라멘 - 쇼유','¥1,180'],['김치 라멘 - 쇼유','¥1,130'],['시오 라멘','¥980'],['버터 콘 라멘 - 시오','¥1,300'],['차슈 라멘 - 시오','¥1,350'],['파 듬뿍 라멘 - 시오','¥1,180'],['매콤 파 라멘 - 시오','¥1,180'],['김치 라멘 - 시오','¥1,130'],['미소 라멘＋교자 세트','¥1,450'],['쇼유 라멘＋교자 세트','¥1,400'],['시오 라멘＋교자 세트','¥1,400'],['매운 미소 라멘（기간 한정）','¥1,200'],['어린이 하프 라멘 - 미소','¥700'],['어린이 하프 라멘 - 쇼유','¥650'],['어린이 하프 라멘 - 시오','¥650'],['츠바사 라멘 - 이쿠라 덮밥＋하프 라멘','¥2,000'],['곱빼기','+¥200'],['차슈 토핑','¥450'],['김치 / 미역 / 계란 토핑','각 ¥150'],['버터 / 옥수수 토핑','각 ¥200'],['파 / 매운 파 토핑','각 ¥200'],['밥 대','¥200'],['밥 소','¥150'],['볶음밥','¥800'],['교자（6개）','¥500'],['포장 라멘','¥700'],['생맥주','¥600'],['병맥주','¥700'],['냉사케','¥700'],['소프트드링크 / 콜라','¥300']]};
 
-for(const panel of document.querySelectorAll('.menu-panel')){const lang=panel.dataset.panel,list=panel.querySelector('.menu-text-list');if(!list||!MENU[lang])continue;list.replaceChildren();MENU[lang].forEach(([name,price],i)=>{const row=document.createElement('div');row.className='menu-row';if(i>=18&&i<=20)row.classList.add('menu-row-set');const b=document.createElement('b'),s=document.createElement('span');b.textContent=name;s.textContent=price;row.append(b,s);list.append(row)});list.dataset.complete='40-item-master'}
+// Shared with the static generator so category links also work before JS loads.
+const MENU_CATEGORIES={
+ranges:[[0,6],[6,12],[12,18],[18,26],[26,31],[31,36],[36,40]],
+labels:{
+ja:['味噌ラーメン','醤油ラーメン','塩ラーメン','セット・期間限定・ハーフ','大盛り・トッピング','ご飯もの・餃子・お土産','お飲み物'],
+en:['Miso ramen','Soy sauce ramen','Salt ramen','Sets, seasonal & half-size ramen','Extra noodles & toppings','Rice, gyoza & take-home ramen','Drinks'],
+zh:['味噌拉面','酱油拉面','盐味拉面','套餐、期间限定及半份拉面','加大份及加料','米饭、煎饺及伴手礼','饮品'],
+ko:['미소 라멘','쇼유 라멘','시오 라멘','세트·기간 한정·하프','곱빼기·토핑','밥·교자·포장 라멘','음료']
+},
+jumpLabels:{ja:'種類から選ぶ',en:'Choose a category',zh:'按类别选择',ko:'종류별로 보기'}
+};
+
+for(const panel of document.querySelectorAll('.menu-panel')){
+  const lang=panel.dataset.panel,list=panel.querySelector('.menu-text-list');
+  if(!list||!MENU[lang])continue;
+  const rows=[...list.querySelectorAll(':scope > .menu-row')];
+  const categories=MENU_CATEGORIES.labels[lang];
+  const staticIsCurrent=list.dataset.grouped==='categories-v1'&&
+    rows.length===MENU[lang].length&&rows.every((row,i)=>
+      row.querySelector('b')?.textContent===MENU[lang][i][0]&&
+      row.querySelector('span')?.textContent===MENU[lang][i][1])&&
+    list.querySelectorAll(':scope > .menu-category-title').length===categories.length&&
+    list.querySelectorAll(':scope > .menu-category-nav a').length===categories.length;
+  if(staticIsCurrent)continue;
+  list.replaceChildren();
+  const jumps=document.createElement('nav');
+  jumps.className='menu-category-nav';
+  jumps.setAttribute('aria-label',MENU_CATEGORIES.jumpLabels[lang]);
+  categories.forEach((title,i)=>{
+    const link=document.createElement('a');
+    link.href='#menu-'+lang+'-category-'+i;link.textContent=title;jumps.append(link);
+  });
+  list.append(jumps);
+  MENU_CATEGORIES.ranges.forEach(([start,end],category)=>{
+    const heading=document.createElement('h3');
+    heading.className='menu-category-title';heading.id='menu-'+lang+'-category-'+category;
+    heading.tabIndex=-1;heading.textContent=categories[category];list.append(heading);
+    MENU[lang].slice(start,end).forEach(([name,price],offset)=>{
+      const row=document.createElement('div'),index=start+offset;
+      row.className='menu-row';if(index>=18&&index<=20)row.classList.add('menu-row-set');
+      const b=document.createElement('b'),s=document.createElement('span');
+      b.textContent=name;s.textContent=price;row.append(b,s);list.append(row);
+    });
+  });
+  list.dataset.complete='40-item-master';list.dataset.grouped='categories-v1';
+}
 
 const dialog=document.querySelector('#menuDialog'),img=document.querySelector('#menuImage'),label=document.querySelector('#menuLabel');
 document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',()=>{img.hidden=false;img.src=b.dataset.menu;img.alt=b.dataset.label||'';label.textContent=b.dataset.label||'';dialog.showModal()}));
@@ -33,6 +78,26 @@ tabs.forEach((tab,index)=>{
   });
 });
 if(tabs.length)selectMenu(tabs.find(tab=>tab.classList.contains('active'))||tabs[0]);
+function selectMenuFragment(initial=false){
+  const hash=location.hash,match=hash.match(/^#menu-(ja|en|zh|ko)-category-(\d+)$/);
+  if(!match||Number(match[2])>=MENU_CATEGORIES.ranges.length)return;
+  const tab=tabs.find(t=>t.dataset.lang===match[1]);
+  const panel=panels.find(p=>p.dataset.panel===match[1]);
+  const target=document.getElementById(hash.slice(1));
+  if(!tab||!panel||!target||!panel.contains(target)||!target.classList.contains('menu-category-title'))return;
+  const wasHidden=panel.hidden;
+  selectMenu(tab);
+  // Visible targets keep the browser's normal fragment scroll and focus behavior.
+  if(initial||wasHidden)requestAnimationFrame(()=>{
+    if(location.hash!==hash||panel.hidden)return;
+    target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'auto'});
+  });
+}
+selectMenuFragment(true);
+// Deferred scene setup changes the preceding section overlaps. Align once
+// its layout is ready as well, so a shared category URL lands on its heading.
+if(document.readyState!=='complete')window.addEventListener('load',()=>selectMenuFragment(true),{once:true});
+window.addEventListener('hashchange',()=>selectMenuFragment());
 window.__tsubasaMenu={source:'2026 product master + official menu sheets',itemCount:MENU.ja.length,languages:Object.keys(MENU)};
 })();
 

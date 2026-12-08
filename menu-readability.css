@@ -1,0 +1,152 @@
+/* Food menu only: retain the existing photos, menu sheets and effects. */
+.menu-section .section-head p {
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.menu-section .menu-tab {
+  min-height: 48px;
+  font-size: .9375rem;
+  letter-spacing: .04em;
+}
+
+.menu-section .menu-panel.active {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.menu-section .menu-text-list {
+  min-width: 0;
+  max-width: 1100px;
+  margin-inline: auto;
+  display: block;
+  border: 0;
+  background: transparent;
+}
+
+.menu-section .menu-category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+
+.menu-section .menu-category-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 9px 14px;
+  border: 1px solid #65503b;
+  border-radius: 4px;
+  color: var(--cream, #f3ede2);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.menu-section .menu-category-nav a:hover {
+  border-color: var(--gold, #d3a652);
+  background: #241b12;
+}
+
+.menu-section .menu-category-nav a:focus-visible {
+  outline: 2px solid #f0c167;
+  outline-offset: 3px;
+}
+
+.menu-section .menu-category-title {
+  margin: 36px 0 0;
+  padding: 16px 18px;
+  border-top: 1px solid var(--gold, #d3a652);
+  background: #19120d;
+  color: var(--cream, #f3ede2);
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.6;
+  /* Leave room below both the header and the existing fixed sound control. */
+  scroll-margin-top: calc(var(--site-header-height, 72px) + 72px);
+}
+
+.menu-section .menu-category-title:focus {
+  outline: 2px solid #f0c167;
+  outline-offset: 3px;
+}
+
+.menu-section .menu-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: baseline;
+  padding: 16px 18px;
+  border-bottom: 1px solid #38291e;
+  background: #090706;
+}
+
+.menu-section .menu-row b {
+  min-width: 0;
+  color: var(--cream, #f3ede2);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.menu-section .menu-row span {
+  color: var(--gold, #d3a652);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.65;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.menu-section .menu-sheet-card small {
+  font-size: .875rem;
+  line-height: 1.5;
+  letter-spacing: .08em;
+}
+
+.menu-section .menu-sheet-card strong {
+  font-size: .875rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .menu-section .menu-panel.active {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .menu-section .menu-sheet-card {
+    position: static;
+  }
+}
+
+@media (max-width: 700px) {
+  .menu-section .menu-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .menu-section .menu-tab {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 8px;
+  }
+
+  .menu-section .menu-category-title {
+    margin-top: 28px;
+    padding: 14px 12px;
+  }
+
+  .menu-section .menu-row {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+}
