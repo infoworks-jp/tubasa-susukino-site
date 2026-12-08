@@ -132,8 +132,18 @@ for (const name of names) {
     await page.locator("#signature").waitFor({state:"visible"});
     // Same-document hash navigation uses the site's existing smooth scroll.
     // Navigation completion precedes scroll completion in both browser engines.
-    await page.waitForFunction(() => Math.abs(document.querySelector("#signature").getBoundingClientRect().top) < 2);
-    assert(Math.abs(await page.locator("#signature").evaluate(e => e.getBoundingClientRect().top)) < 2, "Signature anchor remains usable");
+    await page.waitForFunction(() => {
+      const section = document.querySelector("#signature");
+      const offset = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+      return Math.abs(section.getBoundingClientRect().top - offset) < 2;
+    });
+    const landing = await page.locator("#signature").evaluate(e => ({
+      top: e.getBoundingClientRect().top,
+      offset: parseFloat(getComputedStyle(e).scrollMarginTop) || 0,
+      headerBottom: document.querySelector(".site-header").getBoundingClientRect().bottom,
+    }));
+    assert(Math.abs(landing.top - landing.offset) < 2, "Signature anchor respects its navigation offset");
+    assert(landing.top >= landing.headerBottom - 2, "Signature remains below the fixed navigation");
     assert.deepEqual(errors, []);
     result.passed = true;
   } catch (error) {
