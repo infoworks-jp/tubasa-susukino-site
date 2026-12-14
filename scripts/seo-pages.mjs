@@ -9,7 +9,7 @@ const maps = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURICo
 export function buildPages(config, menu, restaurant) {
   const abs = p => new URL(p, config.url).href;
   const restaurantId = restaurant['@id'];
-  const langLinks = current => `<nav class="guide-languages" aria-label="Language">${Object.values(locales).map(l=>`<a lang="${l.lang}" hreflang="${l.lang}" href="/${l.path}"${current === l.path ? ' aria-current="page"' : ''}>${l.label}</a>`).join('')}</nav>`;
+  const langLinks = current => `<nav class="guide-languages" aria-label="Language">${Object.values(locales).map(l=>`<a lang="${l.lang}" hreflang="${l.lang}" href="/${l.path}"${current === l.path ? ' aria-current="page"' : ''}>${l.label}</a>`).join('')}${current === 'access/' || current === 'zh-hans/' ? '<a lang="zh-Hant" href="/access/#zh-hant">繁體中文來店指南</a>' : ''}</nav>`;
   const alternate = Object.values(locales).map(l=>`<link rel="alternate" hreflang="${l.lang}" href="${abs(l.path)}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${abs('menu/')}">`;
   const visit = l => `<section class="guide-section guide-visit" id="visit"><p class="eyebrow">SAPPORO / SUSUKINO</p><h2>${e(l.visitTitle)}</h2><p class="guide-hours">${e(l.hours)}</p><address>${e(l.address)}</address><p>${e(l.route)}</p><div class="guide-actions"><a class="guide-button" href="${e(maps)}" target="_blank" rel="noopener">${e(l.maps)} ↗</a><a href="tel:+81115215963">${e(l.call)}：011-521-5963</a></div></section>`;
   const dishIds = ['miso','butter-corn','tsubasa'];
@@ -59,7 +59,14 @@ ${langLinks(p.path)}${body}
   const ramen=editorial[0];
   outputs.set(ramen.path+'index.html',make(ramen,l,signatures(l,'ja',true)+`<section class="guide-section guide-prose"><h2>初めての一杯を選ぶなら。</h2><p>つばさの味噌を味わうなら「究極の味噌ラーメン」。バターとコーンを添えたいなら「バターコーンラーメン」。いくら丼も楽しみたいなら、ハーフラーメンと組み合わせた「つばさラーメン」があります。</p><p>味噌だけではなく、醤油・塩もご用意しています。チャーシュー麺、ねぎたっぷり、ピリ辛ねぎ、キムチなど、その日の気分で選べる一杯をメニューにまとめました。</p><a class="guide-button" href="/menu/">全メニューと値段を見る →</a><h2>昼はランチに。夜は〆のラーメンに。</h2><p>通常の営業時間は11:00〜翌3:00。昼にすすきのを訪れたときも、夜の食事のあとにもう一杯食べたくなったときも。毎週月曜日は定休日です。</p><p>お店は「新ラーメン横丁」の中にあります。すすきの交差点から徒歩約1分。行き方と営業日の案内もあわせてご覧ください。</p><a class="guide-text-link" href="/access/">営業時間・アクセスを確認する →</a></section>`+visit(l)));
   const access=editorial[1];
-  outputs.set(access.path+'index.html',make(access,l,visit(l)+`<section class="guide-section guide-prose"><h2>すすきの駅周辺からの行き方</h2><ol class="guide-steps"><li><h3>地下鉄すすきの駅の3番出口へ</h3><p>地上に出たら、すすきの交差点そばの第3グリーンビル（南4条西3丁目1-1）を目指してください。</p></li><li><h3>新ラーメン横丁を探す</h3><p>緑の縁に赤い文字で「新ラーメン横丁」と書かれた看板が目印です。看板の下が横丁の入口です。</p></li><li><h3>横丁の中の「味一番つばさ」へ</h3><p>交差点から徒歩約1分。横丁に入って「味一番つばさ」の店名をお探しください。</p></li></ol><p><a class="guide-text-link" href="/location/">入口と横丁の中を3Dで見る →</a></p><h2>「新ラーメン横丁」のお店です。</h2><p>つばさの所在地は、新ラーメン横丁です。名前の似た横丁やお店と取り違えないよう、地図では「味一番つばさ」と住所をあわせてご確認ください。</p><h2>深夜にラーメンを食べたい方へ</h2><p>${e(l.faqs[2][1])} 営業状況が気になるときは、<a href="tel:+81115215963">011-521-5963</a>へお問い合わせください。</p><h2>出発前にメニューを決めておく</h2><p>究極の味噌ラーメン ${e(menu.ja[0][1])}、バターコーン味噌 ${e(menu.ja[1][1])}、いくら丼とハーフラーメンのつばさラーメン ${e(menu.ja[25][1])}。メニュー・価格は日本語、英語、中国語、韓国語で読めます。</p><a class="guide-button" href="/menu/">メニュー・値段を見る →</a></section>`));
+  const traditionalChineseVisit = `<section class="guide-section guide-prose" id="zh-hant" lang="zh-Hant">
+    <h2>味一番つばさ｜薄野交通與營業時間</h2>
+    <p>從札幌地鐵南北線薄野站（すすきの駅，N08）3號出口出站。請從薄野派出所（薄野交番）旁「新ラーメン横丁」招牌下的樓梯走到地下1樓，本店位於走廊最裡面。</p>
+    <p>通常營業時間為週二至週日11:00至隔天凌晨03:00。每週一公休，週日營業至週一凌晨03:00。</p>
+    <p>2027札幌冰雪節於2月4日至2月11日舉行。<a href="https://www.snowfes.com/news/948.html">主辦單位公告（日文）</a> ／ <a href="https://www.sapporo.travel/zh-tw/event/event-list/sapporo_snow_festival/">札幌觀光協會活動資訊（繁體中文）</a></p>
+    <div class="guide-actions"><a class="guide-button" href="/menu/#full-menu">查看官方菜單與價格</a><a href="${e(maps)}" target="_blank" rel="noopener">Google 地圖步行路線</a></div>
+  </section>`;
+  outputs.set(access.path+'index.html',make(access,l,visit(l)+`<section class="guide-section guide-prose"><h2>すすきの駅周辺からの行き方</h2><ol class="guide-steps"><li><h3>地下鉄南北線すすきの駅（N08）の3番出口へ</h3><p>3番出口は薄野交番方面です。駅の <a href="https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf">札幌市公式構内図（PDF）</a> で確認できます。</p></li><li><h3>薄野交番の横から地下1階へ</h3><p>交番横の第3グリーンビルに、緑の縁に赤い文字で「新ラーメン横丁」と書かれた看板があります。その下の階段を下りてください。</p></li><li><h3>地下1階の通路を一番奥へ</h3><p>通路の一番奥が「味一番つばさ」です。</p></li></ol><p><a class="guide-text-link" href="/location/">入口と横丁の中を3Dで見る →</a></p><h2>「新ラーメン横丁」のお店です。</h2><p>つばさの所在地は、新ラーメン横丁です。名前の似た横丁やお店と取り違えないよう、地図では「味一番つばさ」と住所をあわせてご確認ください。</p><h2>深夜にラーメンを食べたい方へ</h2><p>${e(l.faqs[2][1])} 営業状況が気になるときは、<a href="tel:+81115215963">011-521-5963</a>へお問い合わせください。</p><h2>出発前にメニューを決めておく</h2><p>究極の味噌ラーメン ${e(menu.ja[0][1])}、バターコーン味噌 ${e(menu.ja[1][1])}、いくら丼とハーフラーメンのつばさラーメン ${e(menu.ja[25][1])}。メニュー・価格は日本語、英語、中国語、韓国語で読めます。</p><a class="guide-button" href="/menu/">メニュー・値段を見る →</a></section>`+traditionalChineseVisit));
   return outputs;
 }
 

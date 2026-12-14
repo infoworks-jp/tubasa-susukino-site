@@ -28,7 +28,7 @@ export const locales = {
     footer: '札幌すすきの・新ラーメン横丁のラーメン店。',
   },
   en: {
-    path: 'en/', lang: 'en', label: 'English', locale: 'en_US', lastModified: '2026-12-07',
+    path: 'en/', lang: 'en', label: 'English', locale: 'en_US', lastModified: '2026-12-14',
     title: 'Tsubasa Ramen in Susukino, Sapporo | English Menu & Prices',
     description: 'Official English menu for Ajiichiban Tsubasa in Shin Ramen Yokocho, Susukino, Sapporo. Miso ramen, butter corn and ikura rice sets. Open 11am–3am; closed Mondays.',
     h1: 'Tsubasa ramen,\nin Susukino.', sub: 'English menu & prices',
@@ -41,7 +41,7 @@ export const locales = {
     all: 'Full menu & prices', priceNote: 'All prices are in Japanese yen. Please check seasonal menu availability at the restaurant.',
     visitTitle: 'From 11am to 3am.', hours: 'Open 11:00–03:00 the next day. Closed Mondays.',
     address: 'Shin Ramen Yokocho, No. 3 Green Building, Minami 4-jo Nishi 3-chome 1-1, Chuo-ku, Sapporo, Hokkaido',
-    route: 'From Exit 3 of Susukino subway station, head toward No. 3 Green Building by Susukino intersection. Look for the red characters 新ラーメン横丁 on the green-bordered sign above the entrance. The shop sign inside reads 味一番つばさ. It is about a one-minute walk from the intersection.',
+    route: 'Take Exit 3 at Susukino Station (N08) on the Namboku subway line. Beside the Susukino police box (薄野交番), take the stairs under the 新ラーメン横丁 sign down to B1F. Ajiichiban Tsubasa (味一番つばさ) is at the far end of the corridor.',
     maps: 'Walking directions on Google Maps', call: 'Call the restaurant',
     qa: 'Before you visit',
     faqs: [
@@ -54,7 +54,7 @@ export const locales = {
     footer: 'A ramen counter in Shin Ramen Yokocho, Susukino, Sapporo.',
   },
   zh: {
-    path: 'zh-hans/', lang: 'zh-Hans', label: '简体中文', locale: 'zh_CN', lastModified: '2026-12-07',
+    path: 'zh-hans/', lang: 'zh-Hans', label: '简体中文', locale: 'zh_CN', lastModified: '2026-12-14',
     title: '味一番つばさ｜札幌薄野拉面・中文菜单与价格',
     description: '札幌薄野新拉面横丁「味一番つばさ」官方中文菜单。味噌拉面、黄油玉米拉面、鲑鱼籽盖饭配半份拉面。营业时间11:00至次日03:00，周一休息。查看价格与路线。',
     h1: '薄野的つばさ，\n拉面与菜单。', sub: '中文菜单与价格',
@@ -67,7 +67,7 @@ export const locales = {
     all: '完整菜单与价格', priceNote: '价格均以日元标示。期间限定菜品的供应情况，请向店员确认。',
     visitTitle: '上午11点至次日凌晨3点。', hours: '营业时间 11:00〜次日03:00；每周一休息。',
     address: '北海道札幌市中央区南4条西3丁目1-1 第3グリーンビル 新ラーメン横丁',
-    route: '从地铁薄野站（すすきの駅）3号出口上到地面，前往薄野十字路口旁的第3绿楼（第3グリーンビル）。入口上方是绿边红字的「新ラーメン横丁」招牌，进入后请认准店名「味一番つばさ」。从十字路口步行约1分钟。',
+    route: '从札幌地铁南北线薄野站（すすきの駅，N08）3号出口出站。在薄野派出所（薄野交番）旁，沿「新ラーメン横丁」招牌下的楼梯下到地下一层。「味一番つばさ」在走廊最里面。',
     maps: '在Google地图查看步行路线', call: '致电店铺',
     qa: '来店前的常见问题',
     faqs: [
@@ -80,7 +80,7 @@ export const locales = {
     footer: '位于札幌薄野新拉面横丁的拉面店。',
   },
   ko: {
-    path: 'ko/', lang: 'ko', label: '한국어', locale: 'ko_KR', lastModified: '2026-12-07',
+    path: 'ko/', lang: 'ko', label: '한국어', locale: 'ko_KR', lastModified: '2026-12-14',
     title: '삿포로 스스키노 츠바사 라멘 | 한국어 메뉴·가격·영업시간',
     description: '삿포로 스스키노 신 라멘 요코초의 아지이치방 츠바사 공식 한국어 메뉴. 미소 라멘, 버터 콘 라멘, 이쿠라 덮밥과 하프 라멘 세트. 11:00~다음 날 03:00 영업, 월요일 휴무.',
     h1: '스스키노 츠바사,\n라멘 메뉴.', sub: '한국어 메뉴·가격',
@@ -93,7 +93,7 @@ export const locales = {
     all: '전체 메뉴·가격', priceNote: '가격은 일본 엔화 기준입니다. 기간 한정 메뉴의 판매 여부는 매장에서 확인해 주세요.',
     visitTitle: '오전 11시부터, 다음 날 새벽 3시까지.', hours: '영업시간 11:00~다음 날 03:00 / 매주 월요일 휴무',
     address: '홋카이도 삿포로시 주오구 미나미 4조 니시 3초메 1-1 제3 그린빌딩 신 라멘 요코초',
-    route: '지하철 스스키노역 3번 출구에서 지상으로 나와 스스키노 교차로 옆 제3 그린빌딩(第3グリーンビル)으로 오세요. 초록색 테두리에 빨간 글씨로 新ラーメン横丁라고 적힌 간판 아래가 입구입니다. 안으로 들어와 味一番つばさ 간판을 찾아주세요. 교차로에서 도보 약 1분입니다.',
+    route: '삿포로 지하철 난보쿠선 스스키노역(N08) 3번 출구로 나오세요. 스스키노 파출소(薄野交番) 옆 新ラーメン横丁 간판 아래 계단으로 지하 1층에 내려오면, 통로 맨 안쪽에 味一番つばさ가 있습니다.',
     maps: 'Google 지도에서 도보 길찾기', call: '매장에 전화하기',
     qa: '방문 전 자주 묻는 질문',
     faqs: [
@@ -113,8 +113,8 @@ export const editorial = [
     h1: 'すすきので味わう、\nつばさの一杯。', sub: '味噌・バターコーン・いくら丼セット', image: 'ultimate-miso.webp',
     intro: '三日間煮込んだスープと特注麺。札幌・新ラーメン横丁で、四半世紀守ってきた味を。',
   },
-  { path: 'access/', lastModified: '2026-12-07', title: 'すすきの駅からの行き方・営業時間（翌朝3時まで）｜味一番つばさ',
-    description: '味一番つばさは札幌すすきの・新ラーメン横丁内。すすきの交差点から徒歩約1分、11:00〜翌3:00営業、月曜定休。地下鉄すすきの駅3番出口からの道順、入口の目印、地図を掲載。',
+  { path: 'access/', lastModified: '2026-12-14', title: 'すすきの駅からの行き方・営業時間（翌朝3時まで）｜味一番つばさ',
+    description: '味一番つばさは札幌すすきの・新ラーメン横丁内。すすきの交差点から徒歩約1分、11:00〜翌3:00営業、月曜定休。南北線すすきの駅（N08）3番出口から、薄野交番横の階段を下りて地下1階の店までの道順を掲載。繁體中文案内あり。',
     h1: 'すすきの駅からの行き方と、\n営業時間', sub: '営業時間・アクセス', image: 'store-interior.webp',
     intro: 'すすきの交差点から徒歩約1分。新ラーメン横丁のカウンターで、お待ちしています。',
   },
