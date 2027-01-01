@@ -23,6 +23,11 @@ jobs:
         run: npm run build:seo
       - name: Verify SEO metadata, structured data and static menu consistency
         run: npm run test:seo
+      - name: Verify lossless food image pixels and reproducibility
+        run: |
+          python3 -m venv /tmp/tsubasa-image-qa
+          /tmp/tsubasa-image-qa/bin/python -m pip install --quiet Pillow==13.0.0
+          /tmp/tsubasa-image-qa/bin/python scripts/build-spicy-miso-webp.py --check
       - name: Verify approved short story rendering
         run: npm run test:stories
       - name: Verify AI FAQ data and provider separation

@@ -44,3 +44,15 @@ The currently recovered vertical logo has a 360×729 raster payload embedded in 
 - Original files are never overwritten by optimized derivatives.
 - Hero/signature images must never be replaced by placeholders or inferred alternatives.
 - Any missing expected asset is a build failure, not a fallback condition.
+
+## Lossless spicy-miso delivery image
+- Original `assets/spicy-miso-limited.png` remains unchanged: 1535×1024 RGB,
+  2,318,552 bytes, with its original metadata. It has no ICC profile or alpha.
+- `assets/spicy-miso-limited.webp` is a lossless format conversion: same dimensions
+  and decoded RGBA pixels, 1,758,916 bytes (559,636 bytes / 24.14% smaller).
+  No resize, crop, color adjustment, or image generation is involved.
+- Reproduce with `uv run scripts/build-spicy-miso-webp.py`; verify without writing
+  with `uv run scripts/build-spicy-miso-webp.py --check` (Pillow 13.0.0/libwebp 1.6.0).
+  The release contract verifies reproducible bytes, pixels, dimensions, and ICC.
+- HTML, the legacy card fallback, and legacy backgrounds use the same WebP URL.
+  Steam retains the original PNG profile and an identical WebP filename alias.

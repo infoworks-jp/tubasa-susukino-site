@@ -3,7 +3,7 @@ const limited=document.querySelector('.limited-pending');
 if(limited){
   limited.classList.remove('limited-pending');
   limited.setAttribute('aria-label','期間限定 特製辛味噌ラーメン');
-  limited.innerHTML='<img src="assets/spicy-miso-limited.png" alt="期間限定 特製辛味噌ラーメン" loading="lazy"><div><small>LIMITED</small><h3>特製辛味噌ラーメン</h3><p>¥1,200</p></div>';
+  limited.innerHTML='<img src="assets/spicy-miso-limited.webp" alt="期間限定 特製辛味噌ラーメン" loading="lazy"><div><small>LIMITED</small><h3>特製辛味噌ラーメン</h3><p>¥1,200</p></div>';
 }
 const els=[...document.querySelectorAll('.reveal')];
 if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));

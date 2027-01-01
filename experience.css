@@ -29,7 +29,7 @@
 .qr-restore small { display: block; color: var(--gold); letter-spacing: .18em; font-size: 9px; }
 
 .limited-pending {
-  background-image: url("assets/spicy-miso-limited.png") !important;
+  background-image: url("assets/spicy-miso-limited.webp") !important;
   background-size: cover !important;
   background-position: center !important;
 }

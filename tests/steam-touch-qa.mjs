@@ -15,7 +15,15 @@ for(const config of [{name:'chrome-430',engine:chromium,w:430,h:932},{name:'webk
  p.on('pageerror',e=>row.errors.push(e.message));let f;
  try{
   if(config.engine===chromium)row.control=await verifyScrollControl(c);
-  if(process.env.TOUCH_QA_BASELINE==='1')await p.route('**/effects.js*',r=>r.fulfill({path:'tests/fixtures/steam-approved-dynamic-20260909.js',contentType:'text/javascript'}));
+  if(process.env.TOUCH_QA_BASELINE==='1'){
+   let source=await fs.readFile('tests/fixtures/steam-approved-dynamic-20260909.js','utf8');
+   // Keep the approved solver fixture immutable; alias only the lossless filename.
+   assert.equal(source.split('"spicy-miso-limited.png":').length-1,1);
+   const profile=source.match(/"spicy-miso-limited\.png":\s*\[\[[^\]]+\]\],/)?.[0];
+   assert(profile,'Approved PNG steam profile missing');
+   source=source.replace(profile,profile+'\n    '+profile.replace('.png','.webp'));
+   await p.route('**/effects.js*',r=>r.fulfill({body:source,contentType:'text/javascript'}));
+  }
   await p.goto(base,{waitUntil:'load'});f=p;
   await f.waitForFunction(()=>window.__tsubasaEffects?.surfaces.length===11&&__tsubasaEffects.phoneRefinement);
   assert(await f.evaluate(()=>__tsubasaEffects.gpu && __tsubasaEffects.pressureStyle==='dynamic'));
